@@ -14,7 +14,7 @@ export default async function handler(req, res) {
 
   try {
     const response = await fetch(
-      `${url}/rest/v1/services?select=id,name,description,duration_minutes,price_rub&is_active=eq.true&order=name.asc`,
+      `${baseUrl}/rest/v1/services?select=id,name,description,duration_minutes,price_rub&is_active=eq.true&order=name.asc`,
       {
         headers: {
           apikey: key,
