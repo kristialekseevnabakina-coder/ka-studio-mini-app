@@ -23,8 +23,13 @@ export default async function handler(req, res) {
     );
 
     if (!response.ok) {
-      return res.status(502).json({ error: "Could not load services" });
-    }
+  const details = await response.text();
+  return res.status(502).json({
+    error: "Supabase error",
+    status: response.status,
+    details: details
+  });
+}
 
     const services = await response.json();
 
