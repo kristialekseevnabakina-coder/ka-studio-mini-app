@@ -4,61 +4,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>K & A Studio</title>
+<title>K & A Studio — Онлайн-запись</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #101010;
-  color: #f5f0e6;
-  font-family: Arial, sans-serif;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+  margin:0;background:#090909;color:#f5f0e7;
+  font-family:Arial,sans-serif;
 }
-.container {
-  padding: 70px 22px;
-  max-width: 500px;
-  margin: auto;
+header{text-align:center;padding:35px 20px 20px}
+.logo{font-size:30px;letter-spacing:7px;color:#d4b16b}
+.sub{font-size:10px;letter-spacing:5px;color:#aaa;margin-top:10px}
+h1{font-family:Georgia,serif;font-weight:normal;
+font-size:32px;text-align:center;margin:25px 0 10px}
+.intro{text-align:center;color:#aaa;font-size:14px;
+line-height:1.6;margin:0 20px 30px}
+.container{max-width:520px;margin:auto;padding:0 18px 40px}
+h2{font-size:17px;font-weight:normal;color:#d4b16b;
+letter-spacing:2px;margin:28px 0 16px}
+.service{
+  border:1px solid #49402f;border-radius:12px;
+  padding:19px;margin-bottom:13px;background:#141414;
+  cursor:pointer;transition:.2s;
 }
-.logo {
-  color: #c9a96e;
-  font-size: 38px;
-  letter-spacing: 5px;
+.service.selected{border:1px solid #d4b16b;
+background:#201b12}
+.service-top{display:flex;justify-content:space-between;gap:12px}
+.service-name{font-family:Georgia,serif;font-size:19px}
+.price{color:#d4b16b;white-space:nowrap;font-size:14px}
+.detail{color:#999;font-size:13px;margin-top:10px;line-height:1.5}
+.check{color:#d4b16b;font-size:19px}
+.option{display:flex;gap:12px;align-items:center;
+padding:15px 0;color:#ddd;font-size:14px}
+input[type=checkbox]{accent-color:#d4b16b;width:18px;height:18px}
+button{
+  width:100%;padding:17px;border:0;border-radius:8px;
+  background:linear-gradient(110deg,#b38a42,#f0d99c);
+  color:#17120a;font-weight:bold;letter-spacing:2px;
+  font-size:13px;cursor:pointer;margin-top:18px;
 }
-.subtitle {
-  color: #b7a17c;
-  letter-spacing: 4px;
-  font-size: 11px;
-}
-h1 {
-  font-size: 27px;
-  margin-top: 65px;
-}
-p {
-  color: #aaa;
-  line-height: 1.7;
-}
-button {
-  margin-top: 30px;
-  padding: 17px 30px;
-  width: 100%;
-  background: #c9a96e;
-  color: #111;
-  border: none;
-  border-radius: 3px;
-}
+button:disabled{opacity:.4}
+.note{text-align:center;color:#777;font-size:12px;
+line-height:1.6;margin-top:20px}
+footer{text-align:center;padding:25px;color:#777;
+font-size:11px;letter-spacing:2px}
+#message{display:none;border:1px solid #d4b16b;
+padding:18px;border-radius:10px;margin-top:18px;
+line-height:1.7;font-size:14px}
 </style>
 </head>
 <body>
-<main class="container">
+<header>
   <div class="logo">K & A</div>
-  <div class="subtitle">BEAUTY STUDIO</div>
-  <h1>Красота в каждой детали</h1>
-  <p>Добро пожаловать в K & A Studio.<br>
-  Создаём красоту с заботой о вас.</p>
-  <button onclick="alert('Скоро здесь появится онлайн-запись!')">
-    ОНЛАЙН-ЗАПИСЬ
-  </button>
+  <div class="sub">BEAUTY STUDIO</div>
+</header>
+
+<h1>Красота в каждой детали</h1>
+<p class="intro">
+Профессиональный макияж и причёски.<br>
+Создаём образы, в которых ты особенная.
+</p>
+
+<main class="container">
+<h2>01 / ВЫБЕРИТЕ УСЛУГУ</h2>
+
+<div class="service" data-name="Макияж" data-price="от 2 000 ₽"
+data-master="Кристина" data-duration="2 часа">
+  <div class="service-top">
+    <span class="service-name">Макияж</span>
+    <span class="price">от 2 000 ₽</span>
+  </div>
+  <div class="detail">Кристина · 2 часа</div>
+</div>
+
+<div class="service" data-name="Укладка" data-price="от 2 000 ₽"
+data-master="Анастасия" data-duration="2 часа">
+  <div class="service-top">
+    <span class="service-name">Укладка</span>
+    <span class="price">от 2 000 ₽</span>
+  </div>
+  <div class="detail">Анастасия · 2 часа</div>
+</div>
+
+<div class="service" data-name="Макияж с причёской и укладкой"
+data-price="3 500 ₽" data-master="Кристина и Анастасия"
+data-duration="2 часа">
+  <div class="service-top">
+    <span class="service-name">Макияж + причёска</span>
+    <span class="price">3 500 ₽</span>
+  </div>
+  <div class="detail">Кристина и Анастасия · одновременно · 2 часа</div>
+</div>
+
+<div class="service" data-name="Свадебный макияж и причёска"
+data-price="от 3 500 ₽" data-master="Кристина и Анастасия"
+data-duration="2,5 часа">
+  <div class="service-top">
+    <span class="service-name">Свадебный образ</span>
+    <span class="price">от 3 500 ₽</span>
+  </div>
+  <div class="detail">Кристина и Анастасия · одновременно · 2,5 часа</div>
+</div>
+
+<h2>02 / ДОПОЛНИТЕЛЬНО</h2>
+<label class="option">
+  <input type="checkbox" id="home">
+  Выезд на дом по городу (+1 000 ₽)
+</label>
+
+<button id="continue" disabled>ПРОДОЛЖИТЬ</button>
+
+<div id="message"></div>
+
+<p class="note">
+Для подтверждения записи предусмотрена предоплата 30%.<br>
+Бесплатная отмена или перенос — не позднее чем за 24 часа.
+</p>
 </main>
+
+<footer>K & A STUDIO · BEAUTY WITH LOVE</footer>
+
+<script>
+let selected = null;
+
+document.querySelectorAll(".service").forEach(card=>{
+  card.addEventListener("click",()=>{
+    document.querySelectorAll(".service").forEach(item=>{
+      item.classList.remove("selected");
+    });
+    card.classList.add("selected");
+    selected = card;
+    document.getElementById("continue").disabled = false;
+    document.getElementById("message").style.display = "none";
+  });
+});
+
+document.getElementById("continue").addEventListener("click",()=>{
+  if(!selected)return;
+  const home = document.getElementById("home").checked;
+  const extra = home ? 1000 : 0;
+  document.getElementById("message").innerHTML =
+    "<strong style='color:#d4b16b'>ВАШ ВЫБОР</strong><br><br>"+
+    selected.dataset.name+"<br>"+
+    "Мастер: "+selected.dataset.master+"<br>"+
+    "Длительность: "+selected.dataset.duration+"<br>"+
+    "Стоимость услуги: "+selected.dataset.price+"<br>"+
+    (home ? "Выезд на дом: +1 000 ₽<br>" : "")+
+    "<br>Следующий этап — выбор даты и времени записи.";
+  document.getElementById("message").style.display = "block";
+});
+</script>
 </body>
 </html>
-
