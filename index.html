@@ -153,5 +153,59 @@ document.getElementById("continue").addEventListener("click",()=>{
   document.getElementById("message").style.display = "block";
 });
 </script>
+
+<script>
+document.getElementById("continue").addEventListener("click",()=>{
+  const selected = document.querySelector(".service.selected");
+  if(!selected)return;
+
+  const message = document.getElementById("message");
+  const duration = selected.dataset.duration.includes("2,5") ? 2.5 : 2;
+  const today = new Date();
+  const maxDate = new Date(today);
+  maxDate.setDate(maxDate.getDate()+60);
+
+  const formatDate = d => {
+    const y=d.getFullYear();
+    const m=String(d.getMonth()+1).padStart(2,"0");
+    const day=String(d.getDate()).padStart(2,"0");
+    return `${y}-${m}-${day}`;
+  };
+
+  message.innerHTML += `
+    <hr style="border-color:#49402f;margin:20px 0">
+    <strong style="color:#d4b16b">03 / ВЫБЕРИТЕ ДАТУ</strong>
+    <input id="bookingDate" type="date"
+      min="${formatDate(today)}" max="${formatDate(maxDate)}"
+      style="display:block;width:100%;padding:14px;margin:15px 0;
+      background:#222;color:white;border:1px solid #d4b16b;border-radius:6px">
+    <strong style="color:#d4b16b">04 / ВЫБЕРИТЕ ВРЕМЯ</strong>
+    <select id="bookingTime"
+      style="display:block;width:100%;padding:14px;margin:15px 0;
+      background:#222;color:white;border:1px solid #d4b16b;border-radius:6px">
+      <option value="">Сначала выберите дату</option>
+    </select>
+    <p style="color:#999;font-size:12px">
+      Время указано предварительно. Свободные интервалы будут проверяться
+      после подключения базы записей.
+    </p>
+  `;
+
+  const dateInput=document.getElementById("bookingDate");
+  const timeSelect=document.getElementById("bookingTime");
+
+  dateInput.addEventListener("change",()=>{
+    timeSelect.innerHTML='<option value="">Выберите время</option>';
+    const lastHour=duration===2 ? 18 : 17;
+    for(let minutes=360;minutes<=lastHour*60;minutes+=30){
+      const h=String(Math.floor(minutes/60)).padStart(2,"0");
+      const m=String(minutes%60).padStart(2,"0");
+      timeSelect.innerHTML+=`<option value="${h}:${m}">${h}:${m}</option>`;
+    }
+  });
+});
+</script>
+</body>
+</html>
 </body>
 </html>
