@@ -6,6 +6,7 @@ export default async function handler(req, res) {
 
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
+  const baseUrl = url.replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
 
   if (!url || !key) {
     return res.status(500).json({ error: "Server configuration error" });
