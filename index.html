@@ -179,6 +179,84 @@ document.getElementById("continue").addEventListener("click",()=>{
   });
 });
 </script>
+  
+<script>
+async function loadServices() {
+  const list = document.getElementById("servicesList");
+
+  try {
+    const response = await fetch("/api/services");
+    if (!response.ok) throw new Error("Ошибка загрузки");
+
+    const services = await response.json();
+
+    list.innerHTML = "";
+
+    services.forEach(service => {
+      const both = service.name.includes("причёска") ||
+                   service.name.includes("Свадебный");
+
+      const master = both
+        ? "Кристина и Анастасия"
+        : service.name === "Макияж" ? "Кристина" : "Анастасия";
+
+      const duration = service.duration_minutes === 150
+        ? "2,5 часа" : "2 часа";
+
+      const price = service.price_rub.toLocaleString("ru-RU") + " ₽";
+      const displayPrice = both && service.duration_minutes === 120
+        ? price : "от " + price;
+
+      const card = document.createElement("div");
+      card.className = "service";
+
+      card.dataset.name = service.name;
+      card.dataset.price = displayPrice;
+      card.dataset.master = master;
+      card.dataset.duration = duration;
+
+      card.innerHTML = `
+        <div class="service-top">
+          <span class="service-name"></span>
+          <span class="price"></span>
+        </div>
+        <div class="detail"></div>
+      `;
+
+      card.querySelector(".service-name").textContent =
+        service.name === "Макияж с причёской и укладкой"
+          ? "Макияж + причёска"
+          : service.name === "Свадебный макияж и причёска"
+          ? "Свадебный образ"
+          : service.name;
+
+      card.querySelector(".price").textContent = displayPrice;
+      card.querySelector(".detail").textContent =
+        master + " · " + (both ? "одновременно · " : "") + duration;
+
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".service").forEach(item =>
+          item.classList.remove("selected")
+        );
+
+        card.classList.add("selected");
+        selected = card;
+        document.getElementById("continue").disabled = false;
+        document.getElementById("message").style.display = "none";
+      });
+
+      list.appendChild(card);
+    });
+  } catch (error) {
+    list.textContent = "Не удалось загрузить услуги. Попробуйте позже.";
+  }
+}
+
+loadServices();
+</script>
+</body>
+</html>
+
 </body>
 </html>
 </body>
