@@ -14,45 +14,62 @@ body{
 header{text-align:center;padding:35px 20px 20px}
 .logo{font-size:30px;letter-spacing:7px;color:#d4b16b}
 .sub{font-size:10px;letter-spacing:5px;color:#aaa;margin-top:10px}
-h1{font-family:Georgia,serif;font-weight:normal;
-font-size:32px;text-align:center;margin:25px 0 10px}
-.intro{text-align:center;color:#aaa;font-size:14px;
-line-height:1.6;margin:0 20px 30px}
+h1{
+  font-family:Georgia,serif;font-weight:normal;
+  font-size:32px;text-align:center;margin:25px 0 10px
+}
+.intro{
+  text-align:center;color:#aaa;font-size:14px;
+  line-height:1.6;margin:0 20px 30px
+}
 .container{max-width:520px;margin:auto;padding:0 18px 40px}
-h2{font-size:17px;font-weight:normal;color:#d4b16b;
-letter-spacing:2px;margin:28px 0 16px}
+h2{
+  font-size:17px;font-weight:normal;color:#d4b16b;
+  letter-spacing:2px;margin:28px 0 16px
+}
 .service{
   border:1px solid #49402f;border-radius:12px;
   padding:19px;margin-bottom:13px;background:#141414;
-  cursor:pointer;transition:.2s;
+  cursor:pointer;transition:.2s
 }
-.service.selected{border:1px solid #d4b16b;
-background:#201b12}
+.service.selected{
+  border:1px solid #d4b16b;background:#201b12
+}
 .service-top{display:flex;justify-content:space-between;gap:12px}
 .service-name{font-family:Georgia,serif;font-size:19px}
 .price{color:#d4b16b;white-space:nowrap;font-size:14px}
 .detail{color:#999;font-size:13px;margin-top:10px;line-height:1.5}
-.check{color:#d4b16b;font-size:19px}
-.option{display:flex;gap:12px;align-items:center;
-padding:15px 0;color:#ddd;font-size:14px}
-input[type=checkbox]{accent-color:#d4b16b;width:18px;height:18px}
+.option{
+  display:flex;gap:12px;align-items:center;
+  padding:15px 0;color:#ddd;font-size:14px
+}
+input[type=checkbox]{
+  accent-color:#d4b16b;width:18px;height:18px
+}
 button{
   width:100%;padding:17px;border:0;border-radius:8px;
   background:linear-gradient(110deg,#b38a42,#f0d99c);
   color:#17120a;font-weight:bold;letter-spacing:2px;
-  font-size:13px;cursor:pointer;margin-top:18px;
+  font-size:13px;cursor:pointer;margin-top:18px
 }
-button:disabled{opacity:.4}
-.note{text-align:center;color:#777;font-size:12px;
-line-height:1.6;margin-top:20px}
-footer{text-align:center;padding:25px;color:#777;
-font-size:11px;letter-spacing:2px}
-#message{display:none;border:1px solid #d4b16b;
-padding:18px;border-radius:10px;margin-top:18px;
-line-height:1.7;font-size:14px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.note{
+  text-align:center;color:#777;font-size:12px;
+  line-height:1.6;margin-top:20px
+}
+footer{
+  text-align:center;padding:25px;color:#777;
+  font-size:11px;letter-spacing:2px
+}
+#message{
+  display:none;border:1px solid #d4b16b;
+  padding:18px;border-radius:10px;margin-top:18px;
+  line-height:1.7;font-size:14px
+}
 </style>
 </head>
 <body>
+
 <header>
   <div class="logo">K & A</div>
   <div class="sub">BEAUTY STUDIO</div>
@@ -65,31 +82,29 @@ line-height:1.7;font-size:14px}
 </p>
 
 <main class="container">
-<h2>01 / ВЫБЕРИТЕ УСЛУГУ</h2>
+  <h2>01 / ВЫБЕРИТЕ УСЛУГУ</h2>
 
-<div id="servicesList">
-  <p style="color:#aaa;text-align:center">
-    Загружаем услуги...
-  </p>
-</div>
-  <div class="service-top">
+  <div id="servicesList">
+    <p style="color:#aaa;text-align:center">
+      Загружаем услуги...
+    </p>
   </div>
-</div>
 
-<h2>02 / ДОПОЛНИТЕЛЬНО</h2>
-<label class="option">
-  <input type="checkbox" id="home">
-  Выезд на дом по городу (+1 000 ₽)
-</label>
+  <h2>02 / ДОПОЛНИТЕЛЬНО</h2>
 
-<button id="continue" disabled>ПРОДОЛЖИТЬ</button>
+  <label class="option">
+    <input type="checkbox" id="home">
+    Выезд на дом по городу (+1 000 ₽)
+  </label>
 
-<div id="message"></div>
+  <button id="continue" disabled>ПРОДОЛЖИТЬ</button>
 
-<p class="note">
-Для подтверждения записи предусмотрена предоплата 30%.<br>
-Бесплатная отмена или перенос — не позднее чем за 24 часа.
-</p>
+  <div id="message" aria-live="polite"></div>
+
+  <p class="note">
+    Для подтверждения записи предусмотрена предоплата 30%.<br>
+    Бесплатная отмена или перенос — не позднее чем за 24 часа.
+  </p>
 </main>
 
 <footer>K & A STUDIO · BEAUTY WITH LOVE</footer>
@@ -97,23 +112,10 @@ line-height:1.7;font-size:14px}
 <script>
 let selected = null;
 
-document.querySelectorAll(".service").forEach(card=>{
-  card.addEventListener("click",()=>{
-    document.querySelectorAll(".service").forEach(item=>{
-      item.classList.remove("selected");
-    });
-    card.classList.add("selected");
-    selected = card;
-    document.getElementById("continue").disabled = false;
-    document.getElementById("message").style.display = "none";
-  });
-});
-
-</script>
-  
-<script>
 async function loadServices() {
   const list = document.getElementById("servicesList");
+  const button = document.getElementById("continue");
+  const message = document.getElementById("message");
 
   try {
     const response = await fetch("/api/services");
@@ -121,28 +123,45 @@ async function loadServices() {
 
     const services = await response.json();
 
+    if (!Array.isArray(services)) {
+      throw new Error("Некорректный список услуг");
+    }
+
     list.innerHTML = "";
+    selected = null;
+    button.disabled = true;
 
     services.forEach(service => {
-      const both = service.name.includes("причёска") ||
-                   service.name.includes("Свадебный");
+      const both =
+        service.name.includes("причёска") ||
+        service.name.includes("Свадебный") ||
+        service.name.includes("укладкой");
 
       const master = both
         ? "Кристина и Анастасия"
-        : service.name === "Макияж" ? "Кристина" : "Анастасия";
+        : service.name === "Макияж"
+          ? "Кристина"
+          : "Анастасия";
 
       const duration = service.duration_minutes === 150
-        ? "2,5 часа" : "2 часа";
+        ? "2,5 часа"
+        : "2 часа";
 
-      const price = service.price_rub.toLocaleString("ru-RU") + " ₽";
-      const displayPrice = both && service.duration_minutes === 120
-        ? price : "от " + price;
+      const price = Number(service.price_rub)
+        .toLocaleString("ru-RU") + " ₽";
+
+      const displayPrice =
+        service.name === "Макияж" ||
+        service.name === "Укладка"
+          ? "от " + price
+          : price;
 
       const card = document.createElement("div");
       card.className = "service";
 
+      card.dataset.id = service.id;
       card.dataset.name = service.name;
-      card.dataset.price = displayPrice;
+      card.dataset.price = service.price_rub;
       card.dataset.master = master;
       card.dataset.duration = duration;
 
@@ -155,40 +174,66 @@ async function loadServices() {
       `;
 
       card.querySelector(".service-name").textContent =
-        service.name === "Макияж с причёской и укладкой"
-          ? "Макияж + причёска"
-          : service.name === "Свадебный макияж и причёска"
-          ? "Свадебный образ"
-          : service.name;
-
+        service.name;
       card.querySelector(".price").textContent = displayPrice;
       card.querySelector(".detail").textContent =
-        master + " · " + (both ? "одновременно · " : "") + duration;
+        master + " · " +
+        (both ? "одновременно · " : "") +
+        duration;
 
       card.addEventListener("click", () => {
-        document.querySelectorAll(".service").forEach(item =>
-          item.classList.remove("selected")
-        );
+        document.querySelectorAll(".service").forEach(item => {
+          item.classList.remove("selected");
+        });
 
         card.classList.add("selected");
         selected = card;
-        document.getElementById("continue").disabled = false;
-        document.getElementById("message").style.display = "none";
+        button.disabled = false;
+        message.style.display = "none";
       });
 
       list.appendChild(card);
     });
+
+    if (services.length === 0) {
+      list.textContent = "Пока нет доступных услуг.";
+    }
+
   } catch (error) {
-    list.textContent = "Не удалось загрузить услуги. Попробуйте позже.";
+    list.textContent =
+      "Не удалось загрузить услуги. Попробуйте позже.";
   }
 }
 
+document.getElementById("continue").addEventListener("click", () => {
+  if (!selected) return;
+
+  const home = document.getElementById("home").checked;
+  const price = Number(selected.dataset.price);
+  const total = price + (home ? 1000 : 0);
+  const deposit = Math.round(total * 0.3);
+
+  const message = document.getElementById("message");
+
+  message.innerHTML = `
+    <strong style="color:#d4b16b">ВАШ ВЫБОР</strong><br>
+    ${selected.dataset.name}<br>
+    Мастер: ${selected.dataset.master}<br>
+    Длительность: ${selected.dataset.duration}<br>
+    ${home ? "Выезд на дом: +1 000 ₽<br>" : ""}
+    Стоимость: ${total.toLocaleString("ru-RU")} ₽<br>
+    Предоплата 30%: ${deposit.toLocaleString("ru-RU")} ₽<br><br>
+    <span style="color:#aaa">
+      Следующий этап — выбор даты и времени.
+      Бронирование пока не оформлено.
+    </span>
+  `;
+
+  message.style.display = "block";
+});
+
 loadServices();
 </script>
-</body>
-</html>
 
-</body>
-</html>
 </body>
 </html>
