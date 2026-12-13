@@ -71,8 +71,13 @@ const previousDateString = previousDate.toISOString().slice(0, 10);
     );
 
     if (!mastersResponse.ok) {
-      return res.status(502).json({ error: "Could not load assigned masters" });
-    }
+  const details = await mastersResponse.text();
+  return res.status(502).json({
+    error: "Could not load assigned masters",
+    status: mastersResponse.status,
+    details
+  });
+}
 
     const assignments = await mastersResponse.json();
     const masterIds = [
