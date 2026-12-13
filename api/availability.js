@@ -100,7 +100,7 @@ const previousDateString = previousDate.toISOString().slice(0, 10);
         { headers }
       ),
       fetch(
-        `${baseUrl}/rest/v1/appointment_resources?select=master_id,starts_at,ends_at&master_id=${ids}&status=in.(pending,confirmed)&starts_at=lt.${nextDateString}T21:00:00Z&ends_at=gt.${date}T21:00:00Z`,
+        `${baseUrl}/rest/v1/appointment_resources?select=master_id,starts_at,ends_at&master_id=${ids}&status=in.(pending,confirmed)&starts_at=lt.${date}T21:00:00Z&ends_at=gt.${previousDateString}T21:00:00Z`,
         { headers }
       )
     ]);
