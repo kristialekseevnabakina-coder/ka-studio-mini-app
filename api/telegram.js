@@ -1,55 +1,53 @@
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(200).send("K&A Studio bot is running");
   }
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SECRET_KEY;
 
-  if (!token || !supabaseUrl || !supabaseKey) {
-    return res.status(500).send("Server configuration error");
+  if (!token) {
+    console.error("TELEGRAM_BOT_TOKEN is missing");
+    return res.status(500).send("Bot token is not configured");
   }
 
-  const message = req.body?.message;
-  const chatId = message?.chat?.id;
-  const telegramUserId = message?.from?.id;
-  const text = message?.text || "";
+  try {
+    const message = req.body?.message;
+    const chatId = message?.chat?.id;
+    const text = message?.text || "";
 
-  if (!chatId || !telegramUserId) {
-    return res.status(200).send("OK");
-  }
-
-  if (text === "/start") {
-    const baseUrl = supabaseUrl.replace(/\/+$/, "");
-
-    const response = await fetch(
-      `${baseUrl}/rest/v1/studio_admins?select=master_id&telegram_user_id=eq.${telegramUserId}`,
-      {
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`
-        }
-      }
-    );
-
-    if (!response.ok) {
-      return res.status(500).send("Database error");
+    if (!chatId) {
+      return res.status(200).send("OK");
     }
 
-    const admins = await response.json();
+    const command = text.trim().split(/\s+/)[0].split("@")[0];
 
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: admins.length
-          ? "Добро пожаловать! ✨ Вы подключены к уведомлениям K & A Studio."
-          : "Добро пожаловать в K & A Studio! ✨\n\nБот подключён. Для настройки уведомлений обратитесь к администратору студии."
-      })
-    });
+    if (command === "/start") {
+      const response = await fetch(
+        `https://api.telegram.org/bot${token}/sendMessage`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: "Добро пожаловать в K & A Studio! ✨\n\nБот подключён. Скоро здесь появится онлайн-запись."
+          })
+        }
+      );
+
+      if (!response.ok) {
+        const error = await response.text();
+        console.error("Telegram error:", error);
+        return res.status(500).send("Telegram send error");
+      }
+    }
+
+    return res.status(200).send("OK");
+
+  } catch (error) {
+    console.error("Webhook error:", error);
+    return res.status(500).send("Internal server error");
   }
-
-  return res.status(200).send("OK");
 }
