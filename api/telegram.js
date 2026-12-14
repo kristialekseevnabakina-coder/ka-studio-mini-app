@@ -5,12 +5,10 @@ export default async function handler(req, res) {
   }
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SECRET_KEY;
 
-  if (!token || !supabaseUrl || !supabaseKey) {
-    console.error("Missing server configuration");
-    return res.status(500).send("Server configuration error");
+  if (!token) {
+    console.error("Telegram token is missing");
+    return res.status(500).send("Bot token missing");
   }
 
   try {
@@ -35,6 +33,14 @@ export default async function handler(req, res) {
       if (chatType !== "private") {
         reply = "Пожалуйста, откройте бота в личном чате.";
       } else {
+        const supabaseUrl = process.env.SUPABASE_URL;
+        const supabaseKey = process.env.SUPABASE_SECRET_KEY;
+
+        if (!supabaseUrl || !supabaseKey) {
+          console.error("Supabase configuration is missing");
+          return res.status(500).send("Database configuration error");
+        }
+
         const baseUrl = supabaseUrl.replace(/\/+$/, "");
 
         const dbResponse = await fetch(
@@ -66,10 +72,7 @@ export default async function handler(req, res) {
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: chatId,
-            text: reply
-          })
+          body: JSON.stringify({ chat_id: chatId, text: reply })
         }
       );
 
