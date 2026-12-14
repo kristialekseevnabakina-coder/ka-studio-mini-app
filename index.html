@@ -242,6 +242,72 @@ document.getElementById("continue").addEventListener("click", () => {
   `;
 
   message.style.display = "block";
+  const booking = document.getElementById("booking");
+const bookingDate = document.getElementById("bookingDate");
+const bookingSlots = document.getElementById("bookingSlots");
+
+booking.style.display = "block";
+
+const today = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Moscow",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
+}).format(new Date());
+
+bookingDate.min = today;
+
+if (!bookingDate.value || bookingDate.value < today) {
+  bookingDate.value = today;
+}
+
+async function loadSlots() {
+  bookingSlots.textContent = "Загружаем свободное время...";
+
+  try {
+    const response = await fetch(
+      `/api/availability?date=${encodeURIComponent(bookingDate.value)}&service_id=${encodeURIComponent(selected.dataset.id)}`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error("Ошибка загрузки");
+    }
+
+    bookingSlots.innerHTML = "";
+
+    if (!data.slots.length) {
+      bookingSlots.textContent = "На эту дату свободного времени нет.";
+      return;
+    }
+
+    data.slots.forEach(slot => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = slot.label;
+
+      button.addEventListener("click", () => {
+        bookingSlots.querySelectorAll("button").forEach(item => {
+          item.style.outline = "none";
+        });
+
+        button.style.outline = "2px solid #fff";
+        message.dataset.selectedTime = slot.time;
+      });
+
+      bookingSlots.appendChild(button);
+    });
+
+  } catch (error) {
+    bookingSlots.textContent =
+      "Не удалось загрузить свободное время. Попробуйте позже.";
+  }
+}
+
+bookingDate.onchange = loadSlots;
+message.dataset.selectedTime = "";
+loadSlots();
 });
 
 loadServices();
