@@ -5,24 +5,21 @@ export default async function handler(req, res) {
   }
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const site = "https://ka-studio-mini-app.vercel.app";
 
   if (!token) {
     return res.status(500).send("Bot token is missing");
   }
 
-  const result = await fetch(
-    `https://api.telegram.org/bot${token}/setWebhook`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        url: `${site}/api/telegram`
-      })
-    }
-  );
+  try {
+    const response = await fetch(
+      `https://api.telegram.org/bot${token}/getWebhookInfo`
+    );
 
-  const data = await result.json();
+    const data = await response.json();
 
-  return res.status(result.ok ? 200 : 500).json(data);
+    return res.status(response.ok ? 200 : 500).json(data);
+  } catch (error) {
+    console.error("Webhook diagnostic error:", error);
+    return res.status(500).send("Diagnostic failed");
+  }
 }
