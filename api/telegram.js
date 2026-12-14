@@ -5,42 +5,63 @@ export default async function handler(req, res) {
   }
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SECRET_KEY;
 
-  if (!token) {
-    console.error("Telegram token is missing");
-    return res.status(500).send("Bot token is not configured");
+  if (!token || !supabaseUrl || !supabaseKey) {
+    console.error("Missing server configuration");
+    return res.status(500).send("Server configuration error");
   }
 
   try {
     const message = req.body?.message;
     const chatId = message?.chat?.id;
-    const telegramUserId = message?.from?.id;
+    const userId = message?.from?.id;
     const chatType = message?.chat?.type;
     const text = message?.text || "";
 
-    if (!chatId || !telegramUserId) {
+    if (!chatId || !userId) {
       return res.status(200).send("OK");
     }
 
     const command = text.trim().split(/\s+/)[0].split("@")[0];
-
     let reply = null;
 
-    if (command === "/start") {
-      reply =
-        "Добро пожаловать в K & A Studio! ✨\n\nБот подключён. Скоро здесь появится онлайн-запись.\n\nЧтобы узнать свой ID, отправьте команду /myid.";
+    if (command === "/myid") {
+      reply = `Ваш Telegram ID: ${userId}`;
     }
 
-    if (command === "/myid") {
+    if (command === "/start") {
       if (chatType !== "private") {
-        reply = "Пожалуйста, отправьте /myid в личном чате с ботом.";
+        reply = "Пожалуйста, откройте бота в личном чате.";
       } else {
-        reply = `Ваш Telegram ID: ${telegramUserId}\n\nНе публикуйте его в открытых чатах.`;
+        const baseUrl = supabaseUrl.replace(/\/+$/, "");
+
+        const dbResponse = await fetch(
+          `${baseUrl}/rest/v1/studio_admins?select=master_id&telegram_user_id=eq.${userId}`,
+          {
+            headers: {
+              apikey: supabaseKey,
+              Authorization: `Bearer ${supabaseKey}`
+            }
+          }
+        );
+
+        if (!dbResponse.ok) {
+          console.error("Supabase error:", await dbResponse.text());
+          return res.status(500).send("Database error");
+        }
+
+        const admins = await dbResponse.json();
+
+        reply = admins.length
+          ? "Добро пожаловать! ✨\n\nВы подключены к уведомлениям K & A Studio."
+          : "Добро пожаловать в K & A Studio! ✨\n\nВы пока не зарегистрированы как администратор студии.";
       }
     }
 
     if (reply) {
-      const response = await fetch(
+      const tgResponse = await fetch(
         `https://api.telegram.org/bot${token}/sendMessage`,
         {
           method: "POST",
@@ -52,8 +73,8 @@ export default async function handler(req, res) {
         }
       );
 
-      if (!response.ok) {
-        console.error("Telegram send error:", await response.text());
+      if (!tgResponse.ok) {
+        console.error("Telegram error:", await tgResponse.text());
         return res.status(500).send("Telegram send error");
       }
     }
