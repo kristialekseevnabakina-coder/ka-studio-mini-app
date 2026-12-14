@@ -101,6 +101,17 @@ footer{
   <button id="continue" disabled>ПРОДОЛЖИТЬ</button>
 
   <div id="message" aria-live="polite"></div>
+  <div id="booking" style="display:none;margin-top:24px">
+  <h2>03 / ВЫБЕРИТЕ ДАТУ</h2>
+  <input
+    type="date"
+    id="bookingDate"
+    style="width:100%;padding:14px;background:#141414;color:#f5f0e7;border:1px solid #d4b16b;border-radius:8px"
+  >
+
+  <h2>04 / ВЫБЕРИТЕ ВРЕМЯ</h2>
+  <div id="bookingSlots"></div>
+</div>
 
   <p class="note">
     Для подтверждения записи предусмотрена предоплата 30%.<br>
