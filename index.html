@@ -12,12 +12,6 @@ body{
   margin:0;background:#090909;color:#f5f0e7;
   font-family:Arial,sans-serif;
 }
- <script>
-  if (window.Telegram && window.Telegram.WebApp) {
-    window.Telegram.WebApp.ready();
-    window.Telegram.WebApp.expand();
-  }
-</script> 
 header{text-align:center;padding:35px 20px 20px}
 .logo{font-size:30px;letter-spacing:7px;color:#d4b16b}
 .sub{font-size:10px;letter-spacing:5px;color:#aaa;margin-top:10px}
@@ -240,6 +234,10 @@ document.getElementById("continue").addEventListener("click", () => {
 });
 
 loadServices();
+if (window.Telegram && window.Telegram.WebApp) {
+  window.Telegram.WebApp.ready();
+  window.Telegram.WebApp.expand();
+}
 </script>
 
 </body>
